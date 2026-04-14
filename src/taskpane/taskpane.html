@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Web Viewer Control</title>
+    <link rel="stylesheet" href="./taskpane.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <h1>Live Web Viewer</h1>
+      <p class="hint">Defina uma URL HTTPS para ser exibida no content add-in do slide.</p>
+
+      <label for="urlInput">URL HTTPS</label>
+      <input id="urlInput" type="url" placeholder="https://example.com" autocomplete="off" />
+
+      <div class="actions">
+        <button id="previewBtn">Visualizar</button>
+        <button id="refreshBtn" class="secondary">Atualizar página</button>
+      </div>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+      <section class="preview-wrap" aria-label="Pré-visualização">
+        <div id="loading" class="placeholder">Carregando site...</div>
+        <iframe id="previewFrame" title="Website preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+      </section>
+
+      <section class="instructions">
+        <h2>Como usar no slide</h2>
+        <ol>
+          <li>Insira o <strong>manifest-content.xml</strong> (content add-in) em um slide.</li>
+          <li>No task pane, informe a URL e clique em <strong>Visualizar</strong>.</li>
+          <li>O slide e o task pane lerão a mesma configuração salva no documento.</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <script type="module" src="./taskpane.js"></script>
+  </body>
+</html>

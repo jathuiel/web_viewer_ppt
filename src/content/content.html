@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Web Viewer Slide</title>
+    <link rel="stylesheet" href="./content.css" />
+  </head>
+  <body>
+    <div class="viewer-shell">
+      <div id="status" class="status">Aguardando URL HTTPS definida no task pane...</div>
+      <button id="refreshBtn" type="button">Atualizar página</button>
+      <iframe id="slideFrame" title="Live website on slide"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              referrerpolicy="no-referrer"></iframe>
+      <div id="fallback" class="fallback" hidden>
+        Não foi possível embutir o site. Provável bloqueio por X-Frame-Options ou CSP.
+      </div>
+    </div>
+
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <script type="module" src="./content.js"></script>
+  </body>
+</html>

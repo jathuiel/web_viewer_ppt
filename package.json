@@ -1,0 +1,10 @@
+{
+  "name": "web-viewer-ppt",
+  "version": "1.1.0",
+  "private": true,
+  "description": "PowerPoint Office Add-in MVP to render live HTTPS websites in slides.",
+  "scripts": {
+    "check:xml": "python -c \"import xml.etree.ElementTree as ET; ET.parse('manifest.xml'); ET.parse('manifest-content.xml'); print('XML OK')\"",
+    "start": "npx http-server . -S -C ./certs/localhost.pem -K ./certs/localhost-key.pem -p 3000 -c-1"
+  }
+}
